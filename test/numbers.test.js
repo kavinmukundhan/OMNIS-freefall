@@ -59,7 +59,7 @@ function setup(t, controls = [other, save], reviewMode) {
 
 test("numbers accept exact commands, digits and spoken numbers, never model steps", () => {
   assert.equal(
-    numberCommand("Hey KAIN Freefall, please show numbers."),
+    numberCommand("Hey OMNIS Freefall, please show numbers."),
     "show",
   );
   assert.equal(numberCommand("Hide the numbers!"), "hide");

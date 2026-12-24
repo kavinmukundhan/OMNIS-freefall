@@ -38,7 +38,7 @@ function checkOwner({
   ownsLock,
 }) {
   if (!ownsLock || !hasProfile(args, profile))
-    throw Error("Wrong profile on the KAIN Freefall window");
+    throw Error("Wrong profile on the OMNIS Freefall window");
   if (target.endsWith(".AppImage")) {
     if (!exe.endsWith("/freefall") || !/^fuse(\.|$)/.test(type))
       throw Error("The AppImage window is not running from a FUSE mount");
@@ -73,7 +73,7 @@ async function run(target, mode) {
     process.getuid() === 0 ||
     process.env.GITHUB_ACTIONS !== "true" ||
     (!build && !["workflow_dispatch", "release"].includes(GITHUB_EVENT_NAME)) ||
-    GITHUB_REPOSITORY !== "kavinmukundhanonedrive-code/kain-freefall" ||
+    GITHUB_REPOSITORY !== "kavinmukundhan/OMNIS-freefall" ||
     RUNNER_ENVIRONMENT !== "github-hosted" ||
     !/^:\d+$/.test(DISPLAY) ||
     !XAUTHORITY ||
@@ -84,7 +84,7 @@ async function run(target, mode) {
     );
 
   const home = mkdtempSync(
-    join(process.env.RUNNER_TEMP, "KAIN Freefall test "),
+    join(process.env.RUNNER_TEMP, "OMNIS Freefall test "),
   );
   const directory = join(home, "profile");
   const profile = "--user-data-dir=" + directory;
@@ -111,14 +111,14 @@ async function run(target, mode) {
   function windowOwner() {
     const windows = spawnSync(
       "xdotool",
-      ["search", "--onlyvisible", "--name", "^KAIN Freefall$"],
+      ["search", "--onlyvisible", "--name", "^OMNIS Freefall$"],
       opts,
     );
     if (windows.status === 1) return;
     if (windows.status !== 0) throw Error("Could not query Xvfb");
     const ids = windows.stdout.trim().split(/\s+/);
     if (ids.length !== 1)
-      throw Error("Expected one visible KAIN Freefall window");
+      throw Error("Expected one visible OMNIS Freefall window");
     const pid = Number(execFileSync("xdotool", ["getwindowpid", ids[0]], opts));
     if (!Number.isSafeInteger(pid) || pid < 2)
       throw Error("Missing window owner");
@@ -167,7 +167,7 @@ async function run(target, mode) {
       await wait(20000);
       if (windowOwner() !== owner || !ownsProfile(owner))
         throw Error(
-          "KAIN Freefall did not keep its window open for 20 seconds",
+          "OMNIS Freefall did not keep its window open for 20 seconds",
         );
       // Stop should reach the existing instance without quitting setup.
       const second = spawnSync(target, [profile, "--stop"], {
@@ -181,7 +181,7 @@ async function run(target, mode) {
       return;
     }
     throw Error(
-      "No KAIN Freefall window for " +
+      "No OMNIS Freefall window for " +
         target +
         " (" +
         mode +

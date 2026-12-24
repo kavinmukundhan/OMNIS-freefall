@@ -1,4 +1,4 @@
-// The private model that runs on this computer. KAIN Freefall brings the program,
+// The private model that runs on this computer. OMNIS Freefall brings the program,
 // and downloads the model once, when someone chooses it.
 const fs = require("node:fs");
 const os = require("node:os");
@@ -176,7 +176,7 @@ class OnDevice {
   async start() {
     if (!this.server.available())
       throw Error(
-        "The local model isn’t part of this version of KAIN Freefall.",
+        "The local model isn’t part of this version of OMNIS Freefall.",
       );
     if (this.job)
       throw Error("The local model is still downloading. Try again soon.");

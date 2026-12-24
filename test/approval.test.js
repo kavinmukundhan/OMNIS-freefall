@@ -71,7 +71,7 @@ test("a model can add a question but never remove one", () => {
   assert.equal(cost(click("made up"), { item: item("Continue") }), null);
 });
 
-test("anything KAIN Freefall can’t place asks first", () => {
+test("anything OMNIS Freefall can’t place asks first", () => {
   assert.equal(cost(click(), {}), "unknown");
   assert.equal(cost(press("enter"), { app: browser }), "unknown");
   assert.equal(cost(press("enter", "none"), { app: null }), "unknown");
@@ -136,7 +136,7 @@ test("the question names the action and shows the exact words", () => {
   assert.equal(send.title, "Send this?");
   assert.match(
     send.details,
-    /^“Hi”\nKAIN Freefall will click “Send” in Slack\.$/,
+    /^“Hi”\nOMNIS Freefall will click “Send” in Slack\.$/,
   );
   assert.equal(send.no, "Don’t send");
   assert.equal(send.how, "Say “Allow” or “Don’t send”");
@@ -173,7 +173,7 @@ test("Page Up and Page Down keep their two-word names in a question", () => {
   assert.equal(review.title, "Send this?");
   assert.equal(
     review.details,
-    "KAIN Freefall will press Ctrl + Page Down in Google Chrome.",
+    "OMNIS Freefall will press Ctrl + Page Down in Google Chrome.",
   );
   assert.equal(step.text, "ctrl+pagedown");
 });

@@ -72,7 +72,7 @@ test("a scope is explicit and never changes the meaning of an old label or typed
     name: "Sign in now",
   });
   assert.deepEqual(
-    browserCommand("KAIN Freefall, browser in May > click Edit"),
+    browserCommand("OMNIS Freefall, browser in May > click Edit"),
     {
       action: "click",
       name: "Edit",

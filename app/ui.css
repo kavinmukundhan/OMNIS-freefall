@@ -1,4 +1,4 @@
-/* Parts shared by every KAIN Freefall window. See design/COMPONENTS.md. */
+/* Parts shared by every OMNIS Freefall window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
@@ -556,7 +556,7 @@ button.ln:disabled {
   }
 }
 
-/* The brand edge: red on the left, violet on the right. */
+/* The brand edge: scarlet on the left, crimson on the right. */
 .surface::after,
 #win::after {
   background: linear-gradient(

@@ -1,11 +1,11 @@
-// Optional hands-free wake-up: "Hey FreeFall" or "Hey KAIN". Audio is turned
+// Hands-free wake-up, on unless FREEFALL_WAKE_WORD=0: "Hey FreeFall" or "Hey OMNIS". Audio is turned
 // into text by the Whisper server on this computer and then thrown away.
 const path = require("node:path");
 const { Room, wave } = require("./speech");
 
 const rate = 16000;
-// Whisper spells "KAIN" the way it hears it.
-const phrase = /^(hey|hay) (free ?fall|kain|cain|kane|cane|kayne)$/;
+// Whisper spells "OMNIS" the way it hears it.
+const phrase = /^(hey|hay) (free ?fall|omnis|omni|amnes|omnus)$/;
 function isWakeWord(text = "") {
   const words = text
     .toLowerCase()
@@ -13,6 +13,8 @@ function isWakeWord(text = "") {
     .trim();
   return phrase.test(words);
 }
+
+const wakeWordWanted = (env) => env.FREEFALL_WAKE_WORD !== "0";
 
 // Cuts 20 ms PCM16 blocks into short utterances. Long speech is ignored.
 class Utterances {
@@ -100,4 +102,4 @@ function watchWakeWord({ idle, transcribe, wake }) {
     if (!win.isDestroyed()) win.destroy();
   };
 }
-module.exports = { watchWakeWord, isWakeWord, Utterances };
+module.exports = { watchWakeWord, isWakeWord, Utterances, wakeWordWanted };

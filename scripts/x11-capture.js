@@ -7,10 +7,7 @@ const { join } = require("node:path");
 function checkXvfb(env, files = fs) {
   const { DISPLAY, XAUTHORITY } = env;
   assert.equal(env.GITHUB_ACTIONS, "true");
-  assert.equal(
-    env.GITHUB_REPOSITORY,
-    "kavinmukundhanonedrive-code/kain-freefall",
-  );
+  assert.equal(env.GITHUB_REPOSITORY, "kavinmukundhan/OMNIS-freefall");
   assert.equal(env.FREEFALL_LINUX_SOURCE, env.GITHUB_REPOSITORY);
   assert.equal(env.RUNNER_ENVIRONMENT, "github-hosted");
   assert.match(DISPLAY, /^:\d+$/);

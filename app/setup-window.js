@@ -105,7 +105,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "KAIN Freefall",
+      title: "OMNIS Freefall",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,
@@ -247,7 +247,7 @@ class Setup {
     this.stopListening();
   }
 
-  /* Dragging KAIN Freefall into a list in System Settings. macOS decides. KAIN Freefall
+  /* Dragging OMNIS Freefall into a list in System Settings. macOS decides. OMNIS Freefall
      only watches whether the permission changed. */
   bundle() {
     const program = app.getPath("exe");

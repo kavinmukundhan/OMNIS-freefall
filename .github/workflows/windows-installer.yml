@@ -1,4 +1,4 @@
-name: Build KAIN Freefall Windows installer
+name: Build OMNIS Freefall Windows installer
 on:
   workflow_dispatch:
   push:
@@ -24,11 +24,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run servers
       - name: Package the installer (unsigned)
-        run: npx electron-builder --win nsis --x64 --publish never "--config.nsis.artifactName=KAIN-Freefall-Setup.exe"
+        run: npx electron-builder --win nsis --x64 --publish never "--config.nsis.artifactName=OMNIS-Freefall-Setup.exe"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: KAIN-Freefall-Windows
+          name: OMNIS-Freefall-Windows
           retention-days: 30
           compression-level: 0
           if-no-files-found: error
-          path: dist/KAIN-Freefall-Setup.exe
+          path: dist/OMNIS-Freefall-Setup.exe

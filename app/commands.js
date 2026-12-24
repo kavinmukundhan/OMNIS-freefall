@@ -134,7 +134,7 @@ function normalizeShortcut(value) {
 function withoutCommandPrefix(input) {
   return input
     .replace(
-      /^(?:hey,?\s+)?(?:free[\s-]*fall|kain(?:\s*free\s*fall)?),?\s+/i,
+      /^(?:hey,?\s+)?(?:free[\s-]*fall|omnis(?:\s*free\s*fall)?),?\s+/i,
       "",
     )
     .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
@@ -340,7 +340,7 @@ const tool = {
               type: "string",
               enum: effects,
               description:
-                "What this step itself causes. pay: buys, books or orders. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command. agree: accepts terms, installs or grants access. Otherwise none. KAIN Freefall asks the person first.",
+                "What this step itself causes. pay: buys, books or orders. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command. agree: accepts terms, installs or grants access. Otherwise none. OMNIS Freefall asks the person first.",
             },
           },
         },
@@ -471,7 +471,7 @@ function validate(steps) {
   }
   return steps;
 }
-// Only model tool calls must declare an effect. KAIN Freefall's own commands
+// Only model tool calls must declare an effect. OMNIS Freefall's own commands
 // are checked locally without a model supplying their consequences.
 function validateModel(steps) {
   validate(steps);

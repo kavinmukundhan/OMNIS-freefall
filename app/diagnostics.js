@@ -46,10 +46,10 @@ async function computerCheck({
     restricted
       ? "One window only is on. Screen test skipped."
       : platform === "win32"
-        ? "KAIN Freefall couldn’t see the screen. Check screen capture in Windows Settings."
+        ? "OMNIS Freefall couldn’t see the screen. Check screen capture in Windows Settings."
         : platform === "linux" && available(permissions.screen)
-          ? "KAIN Freefall couldn’t see the screen."
-          : "Turn on screen access and reopen KAIN Freefall.",
+          ? "OMNIS Freefall couldn’t see the screen."
+          : "Turn on screen access and reopen OMNIS Freefall.",
   );
   if (restricted) rows[0].skipped = true;
   const monitor = await probe(display);

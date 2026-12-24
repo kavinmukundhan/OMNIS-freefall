@@ -14,8 +14,8 @@ const [heading, , byline, first, ...sections] = content.trim().split(/\n\n/);
 const title = heading.match(/!\[([^\]]+)\]\(cover\.png\)/)?.[1];
 if (!title) throw Error("Use the article title as the cover alt text.");
 const date = byline.replaceAll("*", "");
-const repo = "https://github.com/kavinmukundhanonedrive-code/kain-freefall";
-const base = "https://github.com/kavinmukundhanonedrive-code/kain-freefall";
+const repo = "https://github.com/kavinmukundhan/OMNIS-freefall";
+const base = "https://github.com/kavinmukundhan/OMNIS-freefall";
 const url = base + "inside-freefall/";
 const { Resvg } = require("@resvg/resvg-js");
 // GitHub renders Markdown with its own styles. Reuse the site's illustration
@@ -41,7 +41,7 @@ save(
   new Resvg(cover, { font: { defaultFontFamily: "Arial" } }).render().asPng(),
 );
 const description =
-  "How KAIN Freefall handles desktop commands, streams audio and screen updates, and measures latency with Gemini Live, Whisper, MiniCPM, Ollama and MonstarX Studio.";
+  "How OMNIS Freefall handles desktop commands, streams audio and screen updates, and measures latency with Gemini Live, Whisper, MiniCPM, Ollama and MonstarX Studio.";
 const names = [
   "Command routing",
   "Timing a scroll",
@@ -99,7 +99,7 @@ const article = marked
   .replace("<!-- explorer -->", explore);
 if (position !== names.length || !article.includes("observations"))
   throw Error("Update post navigation or interactive figure");
-const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">KAIN Freefall</a>`;
+const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">OMNIS Freefall</a>`;
 save(
   "index.html",
   `<!doctype html>
@@ -139,7 +139,7 @@ ${names.map((n, i) => `<a href="#${slugs[i]}">${n}</a>`).join("\n")}
 ${article}
 </article>
 </main>
-<footer>${brand}<a href="${repo}/releases/latest">Download KAIN Freefall ↓</a><a href="#top">Back to top ↑</a></footer>
+<footer>${brand}<a href="${repo}/releases/latest">Download OMNIS Freefall ↓</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 `,

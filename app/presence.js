@@ -31,7 +31,7 @@ function entries({
   if (busy) list.push({ id: "stop", label: tr("Stop") });
   list.push({
     id: "show",
-    label: tr("Ask KAIN Freefall"),
+    label: tr("Ask OMNIS Freefall"),
     hint: keys.join(mac ? " " : " + "),
   });
   if (!busy && listening !== undefined)
@@ -55,22 +55,22 @@ function entries({
   if (!list.at(-1).line) list.push({ line: true });
   list.push({
     id: "quit",
-    label: tr("Quit KAIN Freefall"),
+    label: tr("Quit OMNIS Freefall"),
     hint: mac ? "⌘ Q" : "",
   });
   return list;
 }
 
-// Where KAIN Freefall lives: the menu bar or tray, the Dock or taskbar, or both.
+// Where OMNIS Freefall lives: the menu bar or tray, the Dock or taskbar, or both.
 class Presence {
   constructor({ state, choose, open, tr }) {
     Object.assign(this, { state, choose, open, tr });
-    this.tip = "KAIN Freefall";
+    this.tip = "OMNIS Freefall";
     ipcMain.on("menu:size", (event, height) => {
       if (event.sender !== this.menu?.webContents) return;
       if (Number.isFinite(height)) this.place(Math.ceil(height));
     });
-    // Quitting closes every window. One that refuses would keep KAIN Freefall running
+    // Quitting closes every window. One that refuses would keep OMNIS Freefall running
     // where nobody can see it, and no update could be installed.
     app.on("before-quit", () => (this.quitting = true));
     ipcMain.on("menu:choose", (event, id) => {
@@ -163,7 +163,7 @@ class Presence {
       transparent: true,
       resizable: true,
       show: false,
-      title: "KAIN Freefall",
+      title: "OMNIS Freefall",
       icon: path.join(__dirname, "../assets/icon.png"),
       webPreferences: { sandbox: true, contextIsolation: true },
     }));
@@ -192,7 +192,7 @@ class Presence {
     else if (!win && this.tray)
       this.tray.setContextMenu(Menu.buildFromTemplate(this.template()));
   }
-  // The right-click menu of KAIN Freefall's button in the Windows taskbar.
+  // The right-click menu of OMNIS Freefall's button in the Windows taskbar.
   tasks() {
     const task = (id, title) => ({
       program: process.execPath,
@@ -203,7 +203,7 @@ class Presence {
       iconIndex: 0,
     });
     app.setUserTasks([
-      task("show", this.tr("Ask KAIN Freefall")),
+      task("show", this.tr("Ask OMNIS Freefall")),
       task("settings", this.tr("Settings…")),
       task("stop", this.tr("Stop")),
     ]);

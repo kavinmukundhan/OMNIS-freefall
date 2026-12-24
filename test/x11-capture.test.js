@@ -8,9 +8,9 @@ test("screen sample refuses a regular X11 display or an unrelated X server", () 
     DISPLAY: ":104",
     XAUTHORITY: "/tmp/xvfb-run.demo/Xauthority",
     GITHUB_ACTIONS: "true",
-    GITHUB_REPOSITORY: "kavinmukundhanonedrive-code/kain-freefall",
+    GITHUB_REPOSITORY: "kavinmukundhan/OMNIS-freefall",
     RUNNER_ENVIRONMENT: "github-hosted",
-    FREEFALL_LINUX_SOURCE: "kavinmukundhanonedrive-code/kain-freefall",
+    FREEFALL_LINUX_SOURCE: "kavinmukundhan/OMNIS-freefall",
   };
   const fs = {
     readlinkSync: () => "/usr/bin/Xvfb",

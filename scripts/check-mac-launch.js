@@ -39,7 +39,7 @@ if (process.versions.electron) {
   assert(
     process.platform === "darwin" &&
       env.GITHUB_ACTIONS === "true" &&
-      env.GITHUB_REPOSITORY === "kavinmukundhanonedrive-code/kain-freefall" &&
+      env.GITHUB_REPOSITORY === "kavinmukundhan/OMNIS-freefall" &&
       env.RUNNER_ENVIRONMENT === "github-hosted",
     "Use the official hosted macOS verification job",
   );

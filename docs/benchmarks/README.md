@@ -1,4 +1,4 @@
-# KAIN Freefall test data
+# OMNIS Freefall test data
 
 [Methods and limits](../latency.md) · [Scoring code](../../scripts/results.js) · [Original screenshots](screenshots/) · [Local setup](../local.md)
 

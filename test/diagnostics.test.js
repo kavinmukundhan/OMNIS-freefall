@@ -53,7 +53,7 @@ test("Linux capture failures do not report a missing permission when the check r
     assert.deepEqual(screen, {
       name: "Screen capture",
       ok: false,
-      detail: "KAIN Freefall couldn’t see the screen.",
+      detail: "OMNIS Freefall couldn’t see the screen.",
     });
     assert.equal(display.ok, true);
   }
@@ -67,7 +67,7 @@ test("macOS capture failures still point to screen access", async () => {
   assert.equal(screen.ok, false);
   assert.equal(
     screen.detail,
-    "Turn on screen access and reopen KAIN Freefall.",
+    "Turn on screen access and reopen OMNIS Freefall.",
   );
 });
 test("Windows capture failures point to the Windows screen capture settings", async () => {
