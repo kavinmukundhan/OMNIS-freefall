@@ -83,6 +83,7 @@ function chord(value) {
     throw Error("Unsupported shortcut");
   return { mods: parts.map((k) => modifiers[k]), key: symbols[key] || key };
 }
+const { installedApps } = require("./installed");
 const apps = {
   files: ["xdg-open", homedir()],
   browser: ["xdg-open", "https://www.google.com"],
@@ -101,8 +102,11 @@ const apps = {
 };
 const gnomeApps = { ...apps, settings: ["gnome-control-center"] };
 function launch(name, list = apps) {
-  if (!Object.hasOwn(list, name)) throw Error("Unknown Linux application");
-  const [bin, ...args] = list[name];
+  // An installed app's own menu entry beats the built-in guess for its name.
+  const entry = installedApps().get(name);
+  if (!entry && !Object.hasOwn(list, name))
+    throw Error("Unknown Linux application");
+  const [bin, ...args] = entry ? ["gio", "launch", entry] : list[name];
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, { stdio: "ignore", detached: true });
     child.once("error", () =>

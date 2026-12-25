@@ -149,7 +149,7 @@ If DeepSeek omits the action list, sends it as text or gives too few or too many
 | **RUN-2** | An AI can ask for 1 to 8 steps at a time. All of them are checked before the first one runs. If one is wrong, none of them run. Each step must say what it does, even if it has no lasting effect. An unknown or missing effect stops the whole group. ChatGPT may send a corrected group once. |
 | **RUN-3** | Only one task controls the desktop at a time. |
 | **RUN-4** | What’s on the screen, and what an AI says, is never treated as an instruction from you. |
-| **RUN-5** | With an API key or your own server, OMNIS Freefall pauses after 20 rounds with the AI, so it can’t go on forever. |
+| **RUN-5** | With an API key or your own server, OMNIS Freefall pauses after 20 rounds with the AI, or 60 in a Gemini Live conversation, so it can’t go on forever. |
 | **RUN-6** | When it isn’t listening, OMNIS Freefall closes the connection to the AI 90 seconds after your last request. |
 
 **Code and tests.** [main.js](app/main.js) decides what happens and carries out each step. [commands.js](app/commands.js) recognizes commands and checks every batch. Tests: [core](test/core.test.js), [typed command](test/typed-command.test.js), [chat completions](test/chat-completions.test.js). [check-understanding.js](scripts/check-understanding.js) gives a real AI everyday tasks in stand-in apps.
@@ -486,7 +486,7 @@ OMNIS Freefall understands many short requests by itself. They run at once, don�
 | **CMD-3** | Built-in commands that you say or type run without a question, because you asked for exactly that. |
 | **CMD-4** | What comes after `type` is typed as it is, even if it looks like a command. |
 | **CMD-5** | “A little more” only works within 15 seconds of scrolling, and it scrolls the same way. |
-| **CMD-6** | `open` only starts apps on a fixed list. OMNIS Freefall never searches for a program by a name it was given. For an unlisted app, the AI can use a clearly identified icon on the screen or explain the limit. On Windows, `open chrome` checks Chrome’s standard system folders first, then the current user’s installation. A local launch says **Done** only if OMNIS Freefall can identify the requested app in front. Otherwise it asks **Did that work?** without taking a picture or trying again. |
+| **CMD-6** | `open` only starts apps on a fixed list and, on Linux, apps in the desktop menu, by their exact menu name. Terminals are left out. OMNIS Freefall never runs a name as a command. For any other app, the AI can use a clearly identified icon on the screen or explain the limitation. |
 | **CMD-7** | “Press Command A” and “Press Command+A” mean the same local shortcut. A shortcut must end with exactly one key, which can have a name like “Page Down”. |
 | **CMD-8** | Sentence endings such as 。, ！ and ？ work on complete commands. A period that names a key, as in `press primary+.`, stays part of the shortcut. In Chinese, “往上滑” and “往下滑” scroll up and down locally. Spanish “Desplázate hacia abajo” and “Desplázate hacia arriba” stay local when Whisper writes the verb as “desplazate” or “desplásate”. Only complete commands match. |
 

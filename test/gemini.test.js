@@ -462,7 +462,7 @@ test("Windows typing pauses spare the live deadline only during input", async (t
     await bot.ask("write");
     await bot.receive({ calls: [{ ...call, args: { steps } }] });
     assert.equal(typed, text.length);
-    t.mock.timers.tick(29999);
+    t.mock.timers.tick(89999);
     assert.deepEqual(errors, []);
     t.mock.timers.tick(1);
     assert.match(errors[0], /timed out/);
@@ -480,7 +480,7 @@ test("a stalled action gets only the typing pause already incurred", async (t) =
   });
   await start(bot);
   await bot.ask("write");
-  t.mock.timers.tick(29000);
+  t.mock.timers.tick(89000);
   const steps = [{ action: "type", effect: "none", text: "x".repeat(5000) }];
   const pending = bot.receive({ calls: [{ ...call, args: { steps } }] });
   t.mock.timers.tick(1000);
@@ -608,7 +608,7 @@ for (const reason of ["ECONNRESET", "503"]) {
       text: "What color?",
     });
 
-    t.mock.timers.tick(28599);
+    t.mock.timers.tick(88599);
     assert.deepEqual(errors, []);
     t.mock.timers.tick(1);
     assert.deepEqual(errors, ["Gemini Live timed out. Start again to retry."]);
@@ -1046,9 +1046,9 @@ test("a fresh tool ID cannot repeat a desktop input within a turn, but the next 
     await flush();
     ws.message({ serverContent: { turnComplete: true } });
   };
-  const step = { action: "scroll", effect: "none", dy: 600 };
+  const step = { action: "press", effect: "none", text: "enter" };
   await scroll("a", step);
-  await scroll("b", { dy: 600, action: "scroll", effect: "none" });
+  await scroll("b", { text: "enter", action: "press", effect: "none" });
   assert.equal(actions.length, 1);
   assert.match(
     ws.sent.at(-1).toolResponse.functionResponses[0].response.output,
@@ -1057,9 +1057,30 @@ test("a fresh tool ID cannot repeat a desktop input within a turn, but the next 
   await scroll("c", step);
   assert.equal(actions.length, 1);
   assert.match(answers.at(-1), /Paused/);
-  await bot.ask("Scroll down again");
+  await bot.ask("Do that again");
   await scroll("d", step);
   assert.equal(actions.length, 2);
+});
+
+test("scrolling and tabbing can repeat within one task", async (t) => {
+  const { bot, actions } = setup(t);
+  const ws = await start(bot);
+  await bot.ask("Go further down");
+  for (const [id, step] of [
+    ["a", { action: "scroll", effect: "none", dy: 600 }],
+    ["b", { action: "scroll", effect: "none", dy: 600 }],
+    ["c", { action: "press", effect: "none", text: "tab" }],
+    ["d", { action: "press", effect: "none", text: "tab" }],
+  ]) {
+    ws.message({
+      toolCall: {
+        functionCalls: [{ id, name: "desktop", args: { steps: [step] } }],
+      },
+    });
+    await flush();
+    ws.message({ serverContent: { turnComplete: true } });
+  }
+  assert.equal(actions.length, 4);
 });
 
 test("a final scroll transcript corrects direction, then closes the turn without a second input", async (t) => {

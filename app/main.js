@@ -3229,6 +3229,12 @@ function connect() {
     missed: (brief) =>
       finish(brief ? "" : tr("Didn’t catch that. Try again?"), "missed"),
     preview: () => visibility?.restore(),
+    // Keep what was said, so Carry on continues it instead of starting over.
+    spokenRequest: (text) => {
+      if (request === null || request?.readOnly) return;
+      if (/^\s*(?:carry on|continue)\b/i.test(text)) return;
+      rememberRequest(text);
+    },
     // Local models already request Stop immediately.
     showStop: () => {
       // Inspecting the picture may have taken long enough to show it already.

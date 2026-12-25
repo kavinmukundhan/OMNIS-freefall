@@ -119,6 +119,14 @@ class ScreenStream {
   }
 }
 
+// Scrolling and moving focus are often needed twice in a row. Clicks, typing and
+// other keys still run only once, in case a provider retries a call.
+const mayRepeat = (step) =>
+  step.action === "wait" ||
+  step.action === "scroll" ||
+  (step.action === "press" &&
+    /^(?:(?:shift\+)?tab|up|down|left|right|pageup|pagedown)$/.test(step.text));
+
 class Gemini {
   constructor(key, callbacks, Socket = WebSocket) {
     Object.assign(this, callbacks);
@@ -342,7 +350,7 @@ class Gemini {
       }
       this.fail("Gemini Live timed out. Start again to retry.");
     };
-    this.timer = setTimeout(expire, 30000);
+    this.timer = setTimeout(expire, 90000);
   }
   async ask(text) {
     if (this.closed) return;
@@ -440,6 +448,7 @@ class Gemini {
         ? (turn.heard || "") + e.transcript
         : e.transcript;
       this.expect(turn, turn.heard);
+      this.spokenRequest?.(turn.heard);
     }
     if (e.visible && turn.written !== null) {
       const text = (turn.written ?? "") + e.visible;
@@ -483,7 +492,7 @@ class Gemini {
     if (calls.every((c) => this.seen.has(c.id))) return;
     const single = !!(turn.builtin || turn.target);
     if (single && turn.pending) return;
-    if (turn.pending || turn.rounds + calls.length > 20)
+    if (turn.pending || turn.rounds + calls.length > 60)
       throw Error("Paused. Ask to continue.");
     const ids = new Set();
     const batches = calls.map((c) => {
@@ -526,7 +535,7 @@ class Gemini {
       (steps) => turn.invoke?.forComparison?.(steps) ?? steps,
     );
     const repeat =
-      batches.flat().some((s) => s.action !== "wait") &&
+      batches.flat().some((s) => !mayRepeat(s)) &&
       isDeepStrictEqual(turn.previous, comparison);
     if (repeat && turn.skipped) {
       this.turn = null;
