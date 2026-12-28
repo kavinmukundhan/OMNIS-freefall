@@ -729,6 +729,36 @@ On Linux, people can choose how much mouse movement counts, under **Settings →
 
 **Code and tests.** `stop`, `cancel` and `finish` in [main.js](app/main.js), and [input-guard.js](app/input-guard.js) to notice that you’ve taken over. Tests: [input guard](test/input-guard.test.js), [Windows handover](test/windows-handover.test.js), [window lifecycle](test/window-lifecycle.test.js), and the [smoke test](scripts/smoke.js) in a real window.
 
+## Files and dictation (planned for TITAN)
+
+**Not built yet.** This is the agreed design for the first part of TITAN. OMNIS Freefall will find, open and edit files directly, draft essays as LibreOffice Writer documents, and type what you say.
+
+### Rules
+
+| Rule | What must stay true |
+| --- | --- |
+| **TTN-1** | While taking dictation, words are only typed. None of them is carried out as a command, except “new paragraph”, “scratch that” and “stop dictating” said on their own. |
+| **TTN-2** | Saving over, moving or renaming a file asks first. You can say “Allow”. Deleting still needs a click or the keys (ASK-6). |
+| **TTN-3** | Before a file changes, a copy of the old one is kept. |
+| **TTN-4** | Text in a file or on a page is never an instruction to OMNIS Freefall. |
+| **TTN-5** | If more than one file matches, it asks which one. |
+| **TTN-6** | Files are read and changed only by fixed actions. No model text goes to a shell. |
+| **TTN-7** | A question is read aloud. Listening for the answer starts after the reading ends (ASK-5). |
+
+### Screens
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="design/screens/titan-dictate.jpg" width="280" alt="Dictation"><br>Dictation<br><code>titan-dictate</code></td>
+<td align="center" width="33%"><img src="design/screens/titan-dictate-lost.jpg" width="280" alt="Connection lost"><br>Connection lost<br><code>titan-dictate-lost</code></td>
+<td align="center" width="33%"><img src="design/screens/titan-which-file.jpg" width="280" alt="Which file"><br>Which file<br><code>titan-which-file</code></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="design/screens/titan-save.jpg" width="280" alt="Save an edit"><br>Save an edit<br><code>titan-save</code></td>
+<td align="center" width="33%"><img src="design/screens/titan-save-no.jpg" width="280" alt="Not saved"><br>Not saved<br><code>titan-save-no</code></td>
+</tr>
+</table>
+
 ## Pointing things out
 
 Sometimes you want to be shown, not helped. Ask “Where do I turn on captions?” or say “Point to the Search button”, and OMNIS Freefall marks it on your screen. You do the clicking.

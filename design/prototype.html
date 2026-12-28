@@ -9,32 +9,32 @@
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
         --color-text: #ffffff;
-        --color-text-2: #ecdcdad9;
-        --color-text-3: #d3c0beb8;
-        --color-on-light: #1f0505;
-        --color-surface-top: #171112f7;
+        --color-text-2: #ece6dad9;
+        --color-text-3: #d3ccbeb8;
+        --color-on-light: #1f1605;
+        --color-surface-top: #171511f7;
         --color-surface-bottom: #0d0d0dfa;
         --color-surface-solid: #121012;
         --color-well: #02000099;
-        --color-line: #8b000066;
-        --color-fill: #ff24001f;
-        --color-fill-hover: #ff240038;
+        --color-line: #8b5a0066;
+        --color-fill: #de9a1b1f;
+        --color-fill-hover: #de9a1b38;
         --color-primary: #ffffff;
-        --color-accent: #a30f12;
-        --color-sky: #ff2400;
-        --color-ice: #ff6a52;
-        --color-indigo: #8b0000;
+        --color-accent: #9e6b0e;
+        --color-sky: #de9a1b;
+        --color-ice: #ebba5f;
+        --color-indigo: #8b5a00;
         --color-ok: #4fe0b0;
         --color-warn: #ffc861;
         --color-stop: #ff8d85;
         --color-shadow: #05000099;
-        --color-glow: #ff240080;
+        --color-glow: #de9a1b80;
         --color-outline: #ffffff80;
-        --color-off: #5e4a4a;
-        --color-key-face: #fbe3e0;
-        --color-key-side: #c48a84;
-        --color-daylight: #fff1ef;
-        --color-on-light-2: #5e1a14;
+        --color-off: #5e574a;
+        --color-key-face: #f8f1e3;
+        --color-key-side: #bdab8b;
+        --color-daylight: #fff9ef;
+        --color-on-light-2: #5e4414;
         --size-display: 36px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -2995,7 +2995,7 @@
       const ICON =
         "data:image/svg+xml," +
         encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="s" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#s)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
+          '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#101114"/><path d="M14 24h48v18H38z" fill="#d7d9de"/><path d="M66 24h48L90 42H66z" fill="#8f939c"/><path d="M50 46h12v68L50 98z" fill="#e2ac45"/><path d="M66 46h12v52L66 114z" fill="#8a6420"/></svg>',
         );
       const img = `<img src="${ICON}" alt="">`;
       const I = {
@@ -3815,6 +3815,55 @@
                   `<b style="font-size:var(--size-heading)">OMNIS Freefall can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
                 ),
               ),
+            dictate() {
+              dock(
+                sheet(
+                  bar("listen"),
+                  '<b class="sh">Taking dictation</b><p class="sp2">What you say is typed into Writer, not carried out. Your voice goes to Google.</p><div class="hear">Say “new paragraph”, “scratch that” or “stop dictating”</div>',
+                ),
+              );
+              talk = true;
+            },
+            dictlost: () =>
+              dock(
+                note(
+                  "Dictation paused",
+                  "The connection was lost. Everything typed so far is still in Writer.",
+                  b1("Stop", 'data-m="idle"') +
+                    b2("Try again", 'data-m="dictate"'),
+                ),
+              ),
+            asave: () =>
+              go(async () => {
+                const ok = await ask(
+                  "Save changes to Budget?",
+                  "Groceries changes from $600 to $700. A copy of the old file is kept.",
+                  "Don’t save",
+                );
+                if (S.mode !== "asave") return;
+                if (ok) {
+                  dock(bar("ok", "Saved Budget", { w: 250 }));
+                  await sleep(2000);
+                  if (S.mode === "asave") V.daily("idle");
+                } else
+                  dock(
+                    note(
+                      "Not saved",
+                      "Budget is as it was.",
+                      b1("Discard", 'data-m="idle"') +
+                        b2("Ask me again", 'data-m="asave"'),
+                    ),
+                  );
+              }),
+            whichfile: () =>
+              dock(
+                note(
+                  "Which Budget?",
+                  "Two files have that name. Say or click a folder.",
+                  b1("Documents", 'data-m="asave"') +
+                    b1("Downloads", 'data-m="asave"'),
+                ),
+              ),
             settings: () => dock(PAGES[S.page || "main"]()),
             long: () =>
               dock(
@@ -4080,6 +4129,8 @@
           listen: ["Listening", "#66d7ff"],
           work: ["Reading your budget", "#66d7ff"],
           approve: ["Waiting for you", "#ffc861"],
+          asave: ["Waiting for you", "#ffc861"],
+          dictate: ["Taking dictation", "#66d7ff"],
           blocked: ["Microphone is off", "#ffc861"],
         })[
           /^a(click|type|rec|pay|delete)$/.test(S.mode)
@@ -5838,6 +5889,46 @@
               "No answer",
               "Silence is a no.",
               () => mode("timeout"),
+            ],
+          ],
+        ],
+        [
+          "Files and dictation",
+          [
+            [
+              "titan-dictate",
+              "Dictation",
+              "Words are typed, never carried out.",
+              () => mode("dictate"),
+            ],
+            [
+              "titan-dictate-lost",
+              "Connection lost",
+              "Keeps what was typed and offers another try.",
+              () => mode("dictlost"),
+            ],
+            [
+              "titan-which-file",
+              "Which file",
+              "Asks instead of guessing.",
+              () => mode("whichfile"),
+            ],
+            [
+              "titan-save",
+              "Save an edit",
+              "Says what changes. The old file is kept.",
+              () => mode("asave"),
+            ],
+            [
+              "titan-save-no",
+              "Not saved",
+              "A no changes nothing.",
+              async () => {
+                mode("asave");
+                await until("#no");
+                press("#no");
+                await until(() => /Not saved/.test($("#dock").textContent));
+              },
             ],
           ],
         ],

@@ -2,7 +2,7 @@
 
 # Every screen
 
-109 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
+114 screens. Open [the prototype](prototype.html) in a browser to use them, or add a name to its address to go straight to one, such as `prototype.html#ask-send`. [FLOWS.md](FLOWS.md) explains the order, and [DESIGN.md](../DESIGN.md) the rules.
 
 - [Setup](#setup) (8)
 - [Choose your AI](#choose-your-ai) (16)
@@ -10,6 +10,7 @@
 - [Practice](#practice) (5)
 - [The bar](#the-bar) (11)
 - [Asking first](#asking-first) (8)
+- [Files and dictation](#files-and-dictation) (5)
 - [On screen marks](#on-screen-marks) (4)
 - [Settings](#settings) (21)
 - [Menus](#menus) (6)
@@ -346,6 +347,38 @@
 `ask-timeout` · Silence is a no.
 
 <img src="screens/ask-timeout.jpg" width="500" alt="No answer" />
+
+## Files and dictation
+
+### Dictation
+
+`titan-dictate` · Words are typed, never carried out.
+
+<img src="screens/titan-dictate.jpg" width="500" alt="Dictation" />
+
+### Connection lost
+
+`titan-dictate-lost` · Keeps what was typed and offers another try.
+
+<img src="screens/titan-dictate-lost.jpg" width="500" alt="Connection lost" />
+
+### Which file
+
+`titan-which-file` · Asks instead of guessing.
+
+<img src="screens/titan-which-file.jpg" width="500" alt="Which file" />
+
+### Save an edit
+
+`titan-save` · Says what changes. The old file is kept.
+
+<img src="screens/titan-save.jpg" width="500" alt="Save an edit" />
+
+### Not saved
+
+`titan-save-no` · A no changes nothing.
+
+<img src="screens/titan-save-no.jpg" width="500" alt="Not saved" />
 
 ## On screen marks
 

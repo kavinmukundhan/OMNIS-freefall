@@ -282,3 +282,13 @@ After any of these, the original request is kept, so nobody has to say it again.
 | They choose Later, or say nothing | Installs it when OMNIS Freefall quits. The menu says **Restart to update** | |
 | This copy can’t replace itself | Says there’s a new version. **View release** or **Later** | `update-manual` |
 | The daily check or download fails | Says nothing and tries again the next day, or the next time OMNIS Freefall starts | |
+
+## Files and dictation (planned for TITAN)
+
+Not built in the app yet.
+
+1. You ask to change a file. If two files match, `titan-which-file` asks which one.
+2. `titan-save` says what will change. Say “Allow” or “Don’t save”.
+3. On no, `titan-save-no` leaves the file as it was.
+4. “Take dictation” opens `titan-dictate`. “Stop dictating” or **Stop** ends it.
+5. If the connection drops, `titan-dictate-lost` keeps the typed words and offers another try.
