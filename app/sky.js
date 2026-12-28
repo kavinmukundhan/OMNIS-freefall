@@ -9,9 +9,9 @@ const smooth = (from, to, x) => {
 };
 // Sky at the top, middle and horizon, and the color of the nearest peaks.
 const light = [
-  ["#030202", "#0d0d0d", "#3d0303", "#040303"],
-  ["#070404", "#1a0505", "#8b0000", "#080505"],
-  ["#0d0505", "#3a0505", "#c81c00", "#0d0606"],
+  ["#030202", "#0d0d0d", "#3d2903", "#040303"],
+  ["#070404", "#1a1305", "#8b5a00", "#080505"],
+  ["#0d0a05", "#3a2705", "#c88200", "#0d0b06"],
 ].map((row) => row.map(hex));
 const rows = [
   [292, 150, 0.011, 3],
@@ -110,7 +110,7 @@ class Sky {
         const y = hash(i + 9) * 340;
         const twinkle = 0.75 + 0.25 * Math.sin(time / 900 + i);
         const size = hash(i + 200) > 0.93 ? 1.9 : 1.05;
-        c.fillStyle = `rgba(255,224,218,${stars * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * twinkle})`;
+        c.fillStyle = `rgba(255,240,214,${stars * (0.2 + 0.7 * hash(i + 50)) * (1 - y / 400) * twinkle})`;
         c.fillRect(hash(i) * 720, y + up * 90, size, size);
       }
     const glow = 330 - up * 60;
@@ -168,8 +168,8 @@ class Sky {
       }
     c.globalAlpha = 1;
     g = c.createLinearGradient(0, 400, 0, 560);
-    g.addColorStop(0, "rgba(120,8,8,0)");
-    g.addColorStop(1, `rgba(120,8,8,${0.96 * cover})`);
+    g.addColorStop(0, "rgba(100,72,8,0)");
+    g.addColorStop(1, `rgba(100,72,8,${0.96 * cover})`);
     c.fillStyle = g;
     c.fillRect(0, 400, 720, 200);
   }

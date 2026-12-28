@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs>
-<linearGradient id="ring" x1="1" x2="0" y2="1"><stop stop-color="#ff2400"/><stop offset="1" stop-color="#8b0000"/></linearGradient>
-</defs>
-<rect width="128" height="128" rx="30" fill="#0d0d0d"/>
-<circle cx="64" cy="64" r="38" fill="none" stroke="url(#ring)" stroke-width="16"/>
-<path fill="#0d0d0d" d="M84 10h14L62 62H48z"/>
-<path fill="#ff2400" d="M104 14 72 58l-8 4 3-9z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#101114"/>
+  <path d="M14 24h48v18H38z" fill="#d7d9de"/>
+  <path d="M66 24h48L90 42H66z" fill="#8f939c"/>
+  <path d="M50 46h12v68L50 98z" fill="#e2ac45"/>
+  <path d="M66 46h12v52L66 114z" fill="#8a6420"/>
 </svg>
